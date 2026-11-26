@@ -59,6 +59,8 @@ Installers built from the current sources are unsigned and Windows may display a
 5. Complete clean laps and watch the leaderboard update.
 6. Pass the simulator to another driver when safely stopped in the pits or disconnected.
 
+Each car and track combination has its own leaderboard. Change the car, the track, or both, and the first recorded lap for that combination starts a new leaderboard. Earlier leaderboards stay available for the current party. Use the **Track / car leaderboard** dropdown to see them, or return to a previous combination to keep adding laps to its leaderboard.
+
 ## Features
 
 - Automatic lap timing from supported game telemetry.
