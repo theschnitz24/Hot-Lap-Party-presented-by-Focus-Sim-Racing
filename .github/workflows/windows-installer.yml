@@ -1,0 +1,27 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build tested executable
+        shell: pwsh
+        run: ./build.ps1
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --yes --no-progress
+      - name: Compile installer
+        shell: pwsh
+        run: ./Build-Installer.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HotLapParty-Setup-v0.1.0
+          path: dist/installer/HotLapParty-Setup-v0.1.0.exe
+          if-no-files-found: error
