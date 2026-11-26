@@ -124,7 +124,7 @@ See [the test plan](docs/TEST-PLAN.md) for release gates.
 
 Copyright © 2026 WCC Inc. d/b/a Focus Sim Racing.
 
-Project source code is licensed under the [MIT License](LICENSE). Focus Sim Racing and Hot Lap Party names, logos, and brand artwork are reserved by WCC Inc. d/b/a Focus Sim Racing. The MIT grant does not cover those brand assets, including the [application icon](assets/HotLapParty.ico) and branding shown in the screenshots. See [third-party notices](licenses/README.md) for dependencies.
+Project source code is licensed under the [MIT License](LICENSE). WCC Inc. d/b/a Focus Sim Racing reserves its rights in the Focus Sim Racing name, logo, and brand artwork. Those Focus Sim Racing brand assets are outside the MIT license. See [third-party notices](licenses/README.md) for dependencies.
 
 ---
 
