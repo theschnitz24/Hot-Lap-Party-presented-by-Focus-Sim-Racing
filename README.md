@@ -6,7 +6,7 @@ Free, local-first sim racing lap challenges.
 
 *Presented by [Focus Sim Racing](https://focussimracing.com).*
 
-**[Windows alpha downloads](https://github.com/theschnitz24/Hot-Lap-Party-presented-by-Focus-Sim-Racing/releases)** · The installer is currently staged as a draft. You can [build from source](#developer-build) in the meantime.
+**[Download Hot Lap Party for Windows](https://github.com/theschnitz24/Hot-Lap-Party-presented-by-Focus-Sim-Racing/releases/download/v0.1.0-alpha/HotLapParty-Setup-v0.1.0.exe)** · [Release notes and checksum](https://github.com/theschnitz24/Hot-Lap-Party-presented-by-Focus-Sim-Racing/releases/tag/v0.1.0-alpha)
 
 ## Turn your simulator into a hot lap competition
 
@@ -38,7 +38,7 @@ A Hot Lap Party Demo session with five fictional drivers and 14 generated laps. 
 
 ## Windows alpha
 
-The source for version 0.1.0 alpha is available here. See [Developer build](#developer-build) to build on Windows x64. The app requires Microsoft Edge WebView2 Runtime.
+Version 0.1.0 alpha is available as a Windows x64 installer. See [Developer build](#developer-build) to build from source. The app requires Microsoft Edge WebView2 Runtime.
 
 Installers built from the current sources are unsigned and Windows may display a SmartScreen warning.
 
