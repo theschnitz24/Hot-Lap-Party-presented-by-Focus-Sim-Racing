@@ -1,10 +1,17 @@
 name: Windows installer
 on:
   workflow_dispatch:
+    inputs:
+      stage_release:
+        description: Attach the tested installer to a draft alpha release
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   package:
+    permissions:
+      contents: read
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,8 +27,45 @@ jobs:
       - name: Compile installer
         shell: pwsh
         run: ./Build-Installer.ps1
+      - name: Smoke-test install and uninstall
+        shell: pwsh
+        run: |
+          $installer = Resolve-Path 'dist/installer/HotLapParty-Setup-v0.1.0.exe'
+          $target = Join-Path $env:RUNNER_TEMP 'HotLapParty-Smoke'
+          $setup = Start-Process -FilePath $installer -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$target`"" -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Install exited with $($setup.ExitCode)" }
+          foreach ($relative in @('HotLapParty.exe', 'HotLapParty.ico', 'LICENSE', 'licenses/QRCoder-LICENSE.txt')) {
+            if (!(Test-Path -LiteralPath (Join-Path $target $relative))) { throw "Missing installed file: $relative" }
+          }
+          $uninstaller = Get-ChildItem -LiteralPath $target -Filter 'unins*.exe' | Select-Object -First 1
+          if (!$uninstaller) { throw 'Uninstaller not found' }
+          $uninstall = Start-Process -FilePath $uninstaller.FullName -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+          if ($uninstall.ExitCode -ne 0 -or (Test-Path -LiteralPath (Join-Path $target 'HotLapParty.exe'))) { throw 'Uninstall failed' }
+          $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -LiteralPath 'dist/installer/SHA256SUMS.txt' -Encoding ascii -Value "$hash  HotLapParty-Setup-v0.1.0.exe"
       - uses: actions/upload-artifact@v4
         with:
           name: HotLapParty-Setup-v0.1.0
-          path: dist/installer/HotLapParty-Setup-v0.1.0.exe
+          path: |
+            dist/installer/HotLapParty-Setup-v0.1.0.exe
+            dist/installer/SHA256SUMS.txt
           if-no-files-found: error
+  stage-release:
+    if: inputs.stage_release
+    needs: package
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: HotLapParty-Setup-v0.1.0
+          path: release
+      - name: Stage draft pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create v0.1.0-alpha release/HotLapParty-Setup-v0.1.0.exe release/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --draft --prerelease --title "Hot Lap Party v0.1.0 Alpha" \
+            --notes "Windows x64 alpha. Requires Microsoft Edge WebView2 Runtime. The installer is unsigned and Windows may show a SmartScreen warning. Demo mode works without a simulator. iRacing support has initial live validation, and Assetto Corsa and smart TV support remain experimental."
